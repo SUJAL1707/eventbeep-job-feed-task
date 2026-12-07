@@ -6,6 +6,17 @@ from fastapi import FastAPI
 from jobfeed.feed import load, search
 
 app = FastAPI(title="Job Feed")
+
+
+@app.get("/")
+def home():
+    return {
+        "message": "Beep job feed API",
+        "try": "/jobs?city=Pune&q=analyst",
+        "docs": "/docs",
+    }
+
+
 JOBS = load()  # loaded once at startup; data is static
 
 
